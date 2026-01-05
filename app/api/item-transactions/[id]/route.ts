@@ -1,11 +1,9 @@
-// app/api/item-transactions/[id]/route.ts
 import { PrismaClient } from "@/app/generated/prisma";
 import { getUserFromToken } from "@/app/lib/getUserFromToken";
 import { NextRequest, NextResponse } from "next/server";
 
 const prisma = new PrismaClient();
 
-// ✅ GET: Single transaction (Admin/Librarian only)
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const tokenUser = await getUserFromToken(req);
@@ -39,7 +37,6 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   }
 }
 
-// ✅ PUT: Update transaction (Admin/Librarian only)
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const tokenUser = await getUserFromToken(req);
@@ -71,7 +68,6 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   }
 }
 
-// ✅ DELETE: Cancel transaction
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const tokenUser = await getUserFromToken(req);
@@ -95,7 +91,6 @@ export async function DELETE(req: NextRequest, { params }: { params: { id: strin
       return NextResponse.json({ message: "Transaction not found" }, { status: 404 });
     }
 
-    // ✅ Authorization: Owner (patron) OR Admin/Librarian
     const isOwner = user?.patron?.id && user.patron.id === transaction.reservedBy;
     const isAdminOrLibrarian = user?.user_type.isAdmin || user?.user_type.isLibrarian;
 

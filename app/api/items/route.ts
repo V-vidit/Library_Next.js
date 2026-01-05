@@ -15,28 +15,6 @@ export async function GET(get:NextRequest) {
     }
 }
 
-// export async function POST(req: NextRequest){
-//     try{
-//         const body=await req.json();
-//         const { itemTitle, itemAuthor, itemType, itemPrice, itemImage }=body;
-
-//         const item=await prisma.items.create({
-//             data:{
-//                 itemTitle,
-//                 itemAuthor,
-//                 itemType,
-//                 itemPrice,
-//                 itemImage
-//             }
-//         });
-
-//         return NextResponse.json(item, {status: 201});
-//     }
-//     catch(err){
-//         return NextResponse.json({error: "Failed to add Item"}, {status: 500});
-//     }
-// }
-
 export async function POST(req: NextRequest) {
   try {
 
@@ -76,7 +54,6 @@ export async function POST(req: NextRequest) {
     let imageBuffer: Buffer | null = null;
 
     if (file) {
-      // Convert File → ArrayBuffer → Buffer (Node.js compatible)
       const bytes = await file.arrayBuffer();
       imageBuffer = Buffer.from(bytes);
     }
@@ -89,7 +66,7 @@ export async function POST(req: NextRequest) {
         itemPrice,
         isbn,
         quantity,
-        itemImage: imageBuffer, // ✅ Now matches Prisma Bytes
+        itemImage: imageBuffer,
       },
     });
 

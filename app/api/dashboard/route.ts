@@ -11,7 +11,7 @@ export async function GET() {
       where: { isAvailable: false },
     });
 
-    const overdue = 0; // You can calculate dynamically if you add dueDate field
+    const overdue = 0;
 
     const transactions = await prisma.item_transaction.findMany({
       orderBy: { issueDate: "asc" },

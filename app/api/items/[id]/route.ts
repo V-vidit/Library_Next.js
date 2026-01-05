@@ -24,46 +24,6 @@ export async function GET(req:NextRequest, {params}: {params: {id:string}}) {
     }
 }
 
-// export async function PUT(req: NextRequest, {params}: {params: {id:string}}) {
-//     try{
-
-//         const tokenUser=await getUserFromToken(req);
-
-//         if(!tokenUser){
-//             return NextResponse.json({message : "Unauthorized"}, {status: 401});
-//         }
-
-//         const user=await prisma.users.findUnique({
-//             where: {id:tokenUser.id},
-//             select:{
-//                 id: true,
-//                 user_type: {
-//                     select:{
-//                         isAdmin:true,
-//                         isLibrarian: true,
-//                     }
-//                 }
-//             }
-//         });
-
-//         if(!user || (!user.user_type?.isAdmin && !user.user_type.isLibrarian)){
-//             return NextResponse.json({message: "Unauthorized"}, {status: 401});
-//         }
-
-//         const body= await req.json();
-//         const updatedItem= await prisma.items.update({
-//             where: {id: params.id},
-//             data: body
-//         });
-
-//         return NextResponse.json(updatedItem);
-//     }
-//     catch(err){
-//         return NextResponse.json({message: "Internal Server Error"}, {status : 500})
-//     }
-// }
-
-
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const tokenUser = await getUserFromToken(req);
@@ -85,7 +45,6 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
-    // ✅ Parse FormData
     const formData = await req.formData();
 
     const data: any = {
@@ -97,11 +56,8 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
       quantity: parseInt(formData.get("quantity") as string),
     };
 
-    // ✅ If image is uploaded
     const file = formData.get("itemImage") as File | null;
     if (file && file.size > 0) {
-      // You need to decide how you want to store files
-      // Example: save to /public/uploads
       const bytes = await file.arrayBuffer();
       const buffer = Buffer.from(bytes);
       const filePath = `./public/uploads/${file.name}`;

@@ -5,50 +5,6 @@ import { tree } from "next/dist/build/templates/app-page";
 
 const prisma = new PrismaClient();
 
-// export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
-//   try {
-
-//     const tokenUser = await getUserFromToken(req);
-
-//     const user = await prisma.users.findUnique({
-//       where: { id: tokenUser.id },
-//       include: { user_type: true },
-//     });
-
-//     if (!user) {
-//       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
-//     }
-
-//     const patron = await prisma.patron.findUnique({
-//       where: { id: params.id },
-//       include: {
-//         users: {
-//           include: { user_type: true },
-//         },
-//         item_transaction: true, 
-//       },
-//     });
-
-//     if (!patron) {
-//       return NextResponse.json({ message: "Patron not found" }, { status: 404 });
-//     }
-
-//     const isAdmin = user.user_type?.isAdmin;
-//     const isLibrarian = user.user_type?.isLibrarian;
-//     const isPatron = user.user_type?.isStudent;
-
-//     if (!(isAdmin || isLibrarian || patron.userId === user.id)) {
-//       return NextResponse.json({ message: "Forbidden" }, { status: 403 });
-//     }
-
-//     return NextResponse.json(patron);
-
-//   } catch (error) {
-//     console.error("GET Patron error:", error);
-//     return NextResponse.json({ message: "Internal Server Error" }, { status: 500 });
-//   }
-// }
-
 export async function GET(req: NextRequest,{ params }: { params: { id: string } }) 
 {
   try {

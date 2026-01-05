@@ -12,12 +12,10 @@ export async function POST(req: NextRequest) {
     let patronImageBuffer: Buffer | null = null;
     const imageFile = formData.get("patronImage") as File | null;
 
-    // Check if file is present and valid
     if (imageFile && imageFile instanceof File && imageFile.size > 0) {
       patronImageBuffer = Buffer.from(await imageFile.arrayBuffer());
     }
 
-    // Build patron data
     const data: any = {
       patronFirstName: formData.get("patronFirstName") as string,
       patronMiddleName: formData.get("patronMiddleName") as string,
